@@ -1,6 +1,7 @@
 import time
 
 from algorithms.epsilon_search import epsilon_search
+from algorithms.kernighan_lin import kernighan_lin
 from algorithms.local_search import local_search
 from common import Graph
 
@@ -27,6 +28,15 @@ def main() -> None:
     elapsed = time.perf_counter() - start
     print(
         f"Epsilon search ({epsilon}) | cut weight {cut_weight}, "
+        f"partition {graph.partition}, time {elapsed:.6f} s"
+    )
+
+    graph.reset_partition(initial_partition)
+    start = time.perf_counter()
+    cut_weight = kernighan_lin(graph)
+    elapsed = time.perf_counter() - start
+    print(
+        f"Kernighan-Lin | cut weight {cut_weight}, "
         f"partition {graph.partition}, time {elapsed:.6f} s"
     )
 

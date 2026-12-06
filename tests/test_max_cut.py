@@ -1,6 +1,7 @@
 import unittest
 
 from algorithms.epsilon_search import epsilon_search
+from algorithms.kernighan_lin import kernighan_lin
 from algorithms.local_search import local_search
 from common import Graph
 
@@ -51,10 +52,27 @@ class MaxCutTests(unittest.TestCase):
         graph.reset_partition()
         self.assertEqual(graph.cut_weight, 0)
 
-    def test_both_searches_handle_empty_graph(self):
+    def test_all_searches_handle_empty_graph(self):
         graph = Graph(0)
         self.assertEqual(local_search(graph), 0)
         self.assertEqual(epsilon_search(graph, 0.2), 0)
+        self.assertEqual(kernighan_lin(graph), 0)
+
+    def test_kernighan_lin_keeps_improving_prefix_after_a_downhill_move(self):
+        graph = Graph(4)
+        edges = [(0, 3, 3), (1, 2, 3), (2, 3, 2)]
+        for start, end, weight in edges:
+            graph.add_edge(start, end, weight)
+        graph.reset_partition([True, True, False, False])
+
+        self.assertEqual(local_search(graph), 6)
+        self.assertTrue(all(graph.get_gain(vertex) < 0 for vertex in range(graph.size)))
+        self.assertEqual(kernighan_lin(graph), 8)
+        self.assertTrue(all(graph.partition[start] != graph.partition[end] for start, end, _ in edges))
+
+        best_partition = graph.partition[:]
+        self.assertEqual(kernighan_lin(graph), 8)
+        self.assertEqual(graph.partition, best_partition)
 
     def test_both_searches_take_the_first_improvement(self):
         graph = Graph(3)

@@ -2,48 +2,61 @@ Medians across seeded graphs. Each graph's time is the median of repeated runs.
 
 E1 — Vary vertex count
 Vertices Edge prob. Algorithm            Cut weight % of total % of optimum    Time (ms)
-      50       0.15 Epsilon search           6497.0     70.25%            –       0.2514
-      50       0.15 Kernighan–Lin            7132.0     78.14%            –       0.9851
-      50       0.15 Basic local search       6820.0     75.00%            –       0.3631
-     100       0.15 Epsilon search          25213.0     65.59%            –       1.5737
-     100       0.15 Kernighan–Lin           26788.0     68.87%            –       2.7409
-     100       0.15 Basic local search      26099.0     68.77%            –       2.8500
-     200       0.15 Epsilon search          90539.0     60.31%            –       8.4707
-     200       0.15 Kernighan–Lin           96773.0     63.98%            –      11.9278
-     200       0.15 Basic local search      95651.0     63.27%            –      22.5856
-     400       0.15 Epsilon search         349534.0     57.37%            –     117.7631
-     400       0.15 Kernighan–Lin          365494.0     60.36%            –     101.8518
-     400       0.15 Basic local search     360995.0     59.49%            –     642.1410
-     800       0.15 Epsilon search        1308779.0     53.95%            –     864.9459
-     800       0.15 Kernighan–Lin         1387503.0     57.22%            –     872.1412
-     800       0.15 Basic local search    1380602.0     56.94%            –    7170.6971
+      50       0.15 Epsilon search           6497.0     70.25%            –       0.1828
+      50       0.15 Greedy (bonus)           6619.0     71.53%            –       0.0496
+      50       0.15 Kernighan–Lin            7132.0     78.14%            –       0.8276
+      50       0.15 Basic local search       6820.0     75.00%            –       0.2665
+     100       0.15 Epsilon search          25213.0     65.59%            –       0.9197
+     100       0.15 Greedy (bonus)          24677.0     65.60%            –       0.1220
+     100       0.15 Kernighan–Lin           26788.0     68.87%            –       1.9147
+     100       0.15 Basic local search      26099.0     68.77%            –       1.7731
+     200       0.15 Epsilon search          90539.0     60.31%            –       5.0963
+     200       0.15 Greedy (bonus)          91223.0     59.60%            –       0.4210
+     200       0.15 Kernighan–Lin           96773.0     63.98%            –       7.2911
+     200       0.15 Basic local search      95651.0     63.27%            –      13.2191
+     400       0.15 Epsilon search         349534.0     57.37%            –      27.7566
+     400       0.15 Greedy (bonus)         348221.0     57.36%            –       1.6066
+     400       0.15 Kernighan–Lin          365494.0     60.36%            –      39.8560
+     400       0.15 Basic local search     360995.0     59.49%            –     133.1940
+     800       0.15 Epsilon search        1308779.0     53.95%            –     155.7373
+     800       0.15 Greedy (bonus)        1340645.0     55.19%            –       6.1704
+     800       0.15 Kernighan–Lin         1387503.0     57.22%            –     179.7900
+     800       0.15 Basic local search    1380602.0     56.94%            –    1309.5701
 
 E2 — Vary edge density
 Vertices Edge prob. Algorithm            Cut weight % of total % of optimum    Time (ms)
-     150       0.02 Epsilon search          10088.0     82.81%            –       3.6607
-     150       0.02 Kernighan–Lin           10872.0     89.05%            –       6.0452
-     150       0.02 Basic local search      10176.0     84.13%            –       4.5653
-     150       0.05 Epsilon search          20899.0     72.86%            –       6.2428
-     150       0.05 Kernighan–Lin           22353.0     78.10%            –      11.6386
-     150       0.05 Basic local search      21476.0     74.80%            –      11.7329
-     150       0.15 Epsilon search          52351.0     62.82%            –      11.3145
-     150       0.15 Kernighan–Lin           56809.0     66.38%            –      18.5976
-     150       0.15 Basic local search      55615.0     65.82%            –      32.5530
-     150       0.35 Epsilon search         111392.0     56.45%            –      18.2048
-     150       0.35 Kernighan–Lin          118254.0     59.84%            –      45.2227
-     150       0.35 Basic local search     117679.0     59.79%            –      88.6961
-     150       0.75 Epsilon search         221741.0     52.55%            –      24.9184
-     150       0.75 Kernighan–Lin          234137.0     55.47%            –      86.3841
-     150       0.75 Basic local search     233294.0     55.22%            –     163.9120
+     150       0.02 Epsilon search          10088.0     82.81%            –       0.7573
+     150       0.02 Greedy (bonus)           9945.0     82.22%            –       0.0724
+     150       0.02 Kernighan–Lin           10872.0     89.05%            –       1.4466
+     150       0.02 Basic local search      10176.0     84.13%            –       0.9712
+     150       0.05 Epsilon search          20899.0     72.86%            –       1.1810
+     150       0.05 Greedy (bonus)          20375.0     71.19%            –       0.1127
+     150       0.05 Kernighan–Lin           22353.0     78.10%            –       2.0679
+     150       0.05 Basic local search      21476.0     74.80%            –       1.8700
+     150       0.15 Epsilon search          52351.0     62.82%            –       2.4131
+     150       0.15 Greedy (bonus)          52357.0     62.16%            –       0.2469
+     150       0.15 Kernighan–Lin           56809.0     66.38%            –       4.3055
+     150       0.15 Basic local search      55615.0     65.82%            –       6.6175
+     150       0.35 Epsilon search         111392.0     56.45%            –       3.6208
+     150       0.35 Greedy (bonus)         112216.0     56.85%            –       0.5123
+     150       0.35 Kernighan–Lin          118254.0     59.84%            –       9.3221
+     150       0.35 Basic local search     117679.0     59.79%            –      15.5641
+     150       0.75 Epsilon search         221741.0     52.55%            –       4.6837
+     150       0.75 Greedy (bonus)         227725.0     53.79%            –       1.0442
+     150       0.75 Kernighan–Lin          234137.0     55.47%            –      17.3037
+     150       0.75 Basic local search     233294.0     55.22%            –      35.2368
 
 E3 — Compare with exact optimum
 Vertices Edge prob. Algorithm            Cut weight % of total % of optimum    Time (ms)
-       8       0.50 Epsilon search            513.0     75.00%       97.34%       0.0261
-       8       0.50 Kernighan–Lin             527.0     81.46%      100.00%       0.1020
-       8       0.50 Basic local search        492.0     75.40%      100.00%       0.0285
-      12       0.50 Epsilon search           1196.0     78.77%       99.91%       0.0728
-      12       0.50 Kernighan–Lin            1266.0     78.85%      100.00%       0.1822
-      12       0.50 Basic local search       1266.0     79.09%      100.00%       0.0821
-      16       0.50 Epsilon search           1877.0     64.33%       88.43%       0.0597
-      16       0.50 Kernighan–Lin            2201.0     72.74%      100.00%       0.4876
-      16       0.50 Basic local search       2102.0     68.14%       94.39%       0.0880
+       8       0.50 Epsilon search            513.0     75.00%       97.34%       0.0049
+       8       0.50 Greedy (bonus)            472.0     75.09%       92.18%       0.0046
+       8       0.50 Kernighan–Lin             527.0     81.46%      100.00%       0.0232
+       8       0.50 Basic local search        492.0     75.40%      100.00%       0.0063
+      12       0.50 Epsilon search           1196.0     78.77%       99.91%       0.0158
+      12       0.50 Greedy (bonus)           1038.0     68.14%       86.16%       0.0080
+      12       0.50 Kernighan–Lin            1266.0     78.85%      100.00%       0.0431
+      12       0.50 Basic local search       1266.0     79.09%      100.00%       0.0185
+      16       0.50 Epsilon search           1877.0     64.33%       88.43%       0.0137
+      16       0.50 Greedy (bonus)           1915.0     66.22%       87.46%       0.0132
+      16       0.50 Kernighan–Lin            2201.0     72.74%      100.00%       0.0708
+      16       0.50 Basic local search       2102.0     68.14%       94.39%       0.0203

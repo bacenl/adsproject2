@@ -14,7 +14,7 @@ from reportlab.lib.colors import HexColor, white
 from run_experiments import ALGORITHM_NAMES, EXPERIMENTS, PROJECT_ROOT, summarize
 
 
-STYLES = (("#2474AC", "FilledCircle"), ("#B05A24", "FilledSquare"), ("#097F6B", "FilledDiamond"))
+STYLES = (("#2474AC", "FilledCircle"), ("#B05A24", "FilledSquare"), ("#097F6B", "FilledDiamond"), ("#7A3E9D", "FilledCross"))
 INK = HexColor("#1F2937")
 
 

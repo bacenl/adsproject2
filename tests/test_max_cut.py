@@ -1,6 +1,7 @@
 import unittest
 
 from algorithms.epsilon_search import epsilon_search
+from algorithms.greedy import greedy
 from algorithms.kernighan_lin import kernighan_lin
 from algorithms.local_search import local_search
 from common import Graph
@@ -86,3 +87,34 @@ class MaxCutTests(unittest.TestCase):
         graph.reset_partition()
         self.assertEqual(epsilon_search(graph, 0.2), 5)
         self.assertEqual(graph.partition, [True, True, False])
+
+    def test_greedy_places_each_vertex_opposite_its_heavier_side(self):
+        graph = Graph(3)
+        graph.add_edge(0, 1, 1)
+        graph.add_edge(1, 2, 4)
+        graph.add_edge(0, 2, 1)
+        graph.reset_partition([True, True, True])  # greedy must ignore this start
+
+        self.assertEqual(greedy(graph), 5)
+        self.assertEqual(graph.partition, [False, True, False])
+        self.assertEqual(graph.cut_weight, 5)
+
+    def test_greedy_handles_empty_and_edgeless_graphs(self):
+        self.assertEqual(greedy(Graph(0)), 0)
+        self.assertEqual(greedy(Graph(3)), 0)
+
+    def test_greedy_cuts_at_least_half_of_the_total_weight(self):
+        from random import Random
+        for seed in range(50):
+            rng = Random(seed)
+            n = rng.randint(2, 12)
+            graph = Graph(n)
+            total = 0
+            for first in range(n):
+                for second in range(first + 1, n):
+                    if rng.random() < 0.5:
+                        weight = rng.randint(1, 20)
+                        graph.add_edge(first, second, weight)
+                        total += weight
+            self.assertGreaterEqual(2 * greedy(graph), total)
+
